@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>الكليات العلمية - عمادة القبول والتسجيل</title>
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Almarai', sans-serif;
+      background-color: #f9f9f9;
+      padding: 0;
+      margin: 0;
+      color: #333;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px;
+    }
+    .topbar {
+      background-color: #e6e9f4;
+      border-radius: 16px;
+      padding: 20px 30px;
+      margin-bottom: 30px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    }
+    .topbar .right,
+    .topbar .left {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+    .topbar .title-area {
+      text-align: center;
+    }
+    .topbar .title {
+      font-size: 24px;
+      font-weight: bold;
+      color: #2c387e;
+    }
+    .topbar .slogan {
+      font-size: 14px;
+      color: #444;
+      margin-top: 5px;
+    }
+    .topbar .logo {
+      height: 65px;
+    }
+    .topbar .subtext {
+      font-size: 13px;
+      color: #666;
+      margin-top: 4px;
+    }
+    .back-button {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #2c387e;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .back-button:hover {
+      background-color: #1a255a;
+    }
+
+    .indicator-box {
+      background-color: #fff;
+      border: 2px solid #2c387e;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 30px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    }
+
+    .indicator-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: #2c387e;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: #888;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="right">
+        <span id="datetime">--</span>
+      </div>
+      <div class="title-area">
+        <div class="title">الكليات العلمية</div>
+        <div class="slogan">تابعة لعمادة القبول والتسجيل</div>
+      </div>
+      <div class="left">
+        <img src="/static/logo.png" alt="شعار الجامعة" class="logo">
+        <div class="subtext">جامعة تبوك</div>
+      </div>
+    </div>
+
+    <a href="/entity/admission" class="back-button">عودة لعمادة القبول والتسجيل</a>
+
+    <!-- مربع المؤشر -->
+    <div class="indicator-box">
+      <div class="indicator-title">
+        إجمالي عدد الطلاب إلى إجمالي عدد اعضاء هيئة التدريس بدوام كامل أو ما يعادله في الكليات العلمية
+      </div>
+      <!-- يمكنك لاحقًا إدخال المؤشرات الحقيقية هنا -->
+
+    </div>
+
+    <footer>
+      &copy; جامعة تبوك - جميع الحقوق محفوظة <span id="footer-year">--</span>
+    </footer>
+  </div>
+
+  <script>
+    const now = new Date();
+    document.getElementById('datetime').textContent = now.toLocaleDateString('ar-EG', {year:'numeric', month:'long', day:'numeric'}) + ' | ' + now.toLocaleTimeString('ar-EG');
+    document.getElementById('footer-year').textContent = now.getFullYear();
+  </script>
+</body>
+</html>

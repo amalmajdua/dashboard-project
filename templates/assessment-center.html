@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>عمادة الجودة والاعتماد الأكاديمي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Almarai', sans-serif;
+      background-color: #f9f9f9;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px;
+    }
+    .topbar {
+      background-color: #e6e9f4;
+      padding: 20px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+    .topbar .center {
+      flex: 1;
+    }
+    .topbar .title {
+      font-size: 24px;
+      font-weight: bold;
+      color: #2c387e;
+    }
+    .topbar .slogan {
+      font-size: 14px;
+      color: #555;
+      margin-top: 4px;
+    }
+    .topbar .left {
+      text-align: center;
+    }
+    .topbar .left img {
+      height: 65px;
+      margin: 0 10px;
+    }
+    .topbar .subtext {
+      font-size: 13px;
+      color: #444;
+      margin-top: 4px;
+    }
+    .topbar .right {
+      font-size: 13px;
+      color: #444;
+      text-align: left;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 30px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    }
+    .back-button {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 8px 16px;
+      background-color: #2c387e;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .back-button:hover {
+      background-color: #1e2a5c;
+    }
+    footer {
+      text-align: center;
+      margin-top: 60px;
+      font-size: 13px;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="left">
+        <img src="/static/accredited.png" alt="">
+        <img src="/static/logo.png" alt="شعار الجامعة">
+        <div class="subtext">عمادة الجودة والاعتماد الأكاديمي</div>
+      </div>
+      <div class="center">
+        <div class="title">لوحة مؤشرات جودة البيانات الأكاديمية</div>
+        <div class="slogan">نحو جامعة تقودها البيانات، نرتقي بجودة المعلومة لنُحسن جودة القرار</div>
+      </div>
+      <div class="right">
+        <span id="datetime">--</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <p>هنا سيتم عرض المؤشرات الخاصة بعمادة الجودة والاعتماد الأكاديمي، بالإضافة إلى قائمة بالكليات التابعة لها.</p>
+      <a class="back-button" href="/">العودة إلى الصفحة الرئيسية</a>
+    </div>
+
+    <footer>
+      &copy; جامعة تبوك - جميع الحقوق محفوظة <span id="footer-year"></span>
+    </footer>
+  </div>
+
+  <script>
+    function updateDateTime() {
+      const now = new Date();
+      const time = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const date = now.toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+      let hijri = '';
+      try {
+        hijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', {
+          day: 'numeric', month: 'long', year: 'numeric'
+        }).format(now);
+      } catch {}
+      const full = `🕒 ${time} |  ${date} ${hijri ? '|  ' + hijri : ''}`;
+      document.getElementById('datetime').textContent = full;
+    }
+
+    setInterval(updateDateTime, 1000);
+    updateDateTime();
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
